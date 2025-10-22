@@ -3,291 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Krishnan | Visual Creator Portfolio</title>
+    <title>Rahul Krishnan | Creative Media Specialist</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configure Tailwind to use Inter font and custom colors -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'primary-dark': '#1c1917', // Stone 900 (Deep Charcoal)
-                        'secondary-gold': '#facc15', // Amber 400 (Highlight Color)
-                        'background-light': '#f5f5f4', // Stone 100
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <!-- Load Inter font -->
+    <!-- Load Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        /* Custom styling for subtle effects */
-        .shadow-gold {
-            box-shadow: 0 4px 6px -1px rgba(250, 202, 21, 0.1), 0 2px 4px -2px rgba(250, 202, 21, 0.1);
+        /* Base styles for dark theme and Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a; /* Deep Charcoal */
+            color: #e5e7eb; /* Light Gray */
+            scroll-behavior: smooth;
+        }
+        /* Accent color utility (Deep Gold/Orange) */
+        .text-accent { color: #f97316; /* Tailwind Orange 500 */ }
+        .bg-accent { background-color: #f97316; }
+        /* Custom card shadows for elegance */
+        .card-shadow { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+        /* Style for portfolio project links */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4);
         }
     </style>
 </head>
-<body class="font-sans bg-background-light text-primary-dark antialiased">
 
-    <!-- Header / Navigation -->
-    <header class="sticky top-0 z-50 bg-primary-dark shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-extrabold tracking-tight text-secondary-gold">
-                R.K.
+<body>
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-gray-900 bg-opacity-95 backdrop-blur-sm shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-2xl font-extrabold tracking-widest text-white hover:text-accent transition duration-300">
+                    R<span class="text-accent">K</span>
+                </a>
+                <div class="flex space-x-4">
+                    <a href="#about" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition duration-300">About</a>
+                    <a href="#expertise" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition duration-300">Expertise</a>
+                    <a href="#portfolio" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition duration-300">Portfolio</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition duration-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-4 leading-tight">
+                RAHUL <span class="text-accent">KRISHNAN</span>
             </h1>
-            <nav class="hidden md:flex space-x-8">
-                <a href="#about" class="text-white hover:text-secondary-gold transition duration-300">About</a>
-                <a href="#expertise" class="text-white hover:text-secondary-gold transition duration-300">Expertise</a>
-                <a href="#work" class="text-white hover:text-secondary-gold transition duration-300">Work</a>
-                <a href="#contact" class="text-white hover:text-secondary-gold transition duration-300">Contact</a>
-            </nav>
-            <a href="#contact" class="hidden sm:block px-4 py-2 bg-secondary-gold text-primary-dark text-sm font-semibold rounded-lg hover:opacity-90 transition duration-300 shadow-lg">
-                HIRE ME
+            <p class="text-xl sm:text-3xl text-gray-400 font-light mb-8 max-w-3xl mx-auto">
+                Creative Media Specialist | Photographer | Video Producer
+            </p>
+            <a href="#portfolio" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-accent hover:bg-orange-600 md:py-4 md:text-lg md:px-10 transition duration-300 card-shadow">
+                View My Work
             </a>
+        </div>
+        <!-- Abstract Background Shape (For Elegance) -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" viewBox="0 0 1440 810" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1440 0C1440 0 1195.4 125.795 905.82 250.778C616.24 375.761 350.56 500.744 180.78 600.727C10.999 700.71 0 810 0 810H1440V0Z" fill="url(#pattern0)"/>
+                <defs>
+                    <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="1" height="1">
+                        <image id="darkBgPattern" width="100%" height="100%" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCIgeTE9IjAiIHgyPSIyMDAiIHkyPSIyMDAiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOTczMTYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxYjFhMWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0idXJsKCNhKSIvPjwvc3ZnPg=="/>
+                    </pattern>
+                </defs>
+            </svg>
         </div>
     </header>
 
-    <main>
-        
-        <!-- Hero Section -->
-        <section id="about" class="pt-16 pb-20 md:pt-24 md:pb-32 bg-primary-dark">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
-                
-                <!-- Text Content -->
-                <div class="text-left">
-                    <p class="text-sm font-medium uppercase tracking-widest text-secondary-gold mb-3">
-                        Rahul Krishnan | Dubai, UAE
-                    </p>
-                    <h2 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6">
-                        Visual Creator. <br> Storyteller.
-                    </h2>
-                    <p class="text-xl text-gray-300 max-w-lg mb-8">
-                        I am a multimedia specialist based in Dubai, specializing in both **fashion and street photography** and dedicated to turning raw moments into compelling, timeless visuals.
-                    </p>
-                    <a href="#expertise" class="inline-block px-8 py-3 bg-secondary-gold text-primary-dark text-lg font-bold rounded-lg hover:bg-opacity-90 transition duration-300 shadow-2xl">
-                        EXPLORE PORTFOLIO
-                    </a>
-                </div>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
-                <!-- Image Placeholder (using a monochrome style as suggested by the PDF) -->
-                <div class="flex justify-center md:justify-end">
-                    <div class="w-full max-w-md h-96 bg-gray-700 rounded-xl overflow-hidden shadow-2xl relative border-4 border-secondary-gold">
-                        <!-- Placeholder for professional portrait -->
-                        <img 
-                            src="https://placehold.co/400x400/374151/FFFFFF?text=Professional%0APortrait" 
-                            alt="Professional Portrait of Rahul Krishnan" 
-                            class="object-cover w-full h-full grayscale hover:grayscale-0 transition duration-500"
-                            onerror="this.src='https://placehold.co/400x400/374151/FFFFFF?text=Professional%0APortrait';"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/50 to-transparent"></div>
-                    </div>
-                </div>
+        <!-- About Section -->
+        <section id="about" class="mb-20 pt-16">
+            <h2 class="text-4xl font-bold mb-8 border-l-4 border-accent pl-4">About Me</h2>
+            <div class="bg-gray-800 p-8 rounded-xl card-shadow">
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Hello, I'm Rahul, a Creative and detail-oriented Multimedia Specialist with over 7 years of experience in video production, photography, graphic design, and social media content creation. My focus is on developing visual storytelling strategies that drive engagement and brand growth, particularly within the fast-paced **UAE market**.
+                </p>
+                <p class="mt-4 text-lg text-gray-300 leading-relaxed">
+                    I thrive as a one-man creative department, skilled in leading full-cycle production—from concept, scripting, and filming to color grading and final delivery. I'm ready for roles like **Multimedia Specialist, Video Producer,** or **Digital Creative Lead.**
+                </p>
             </div>
         </section>
 
         <!-- Expertise Section -->
-        <section id="expertise" class="py-20 md:py-32">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h3 class="text-4xl font-extrabold text-center mb-16 text-primary-dark">
-                    My Creative Expertise
-                </h3>
+        <section id="expertise" class="mb-20 pt-16">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-accent pl-4">Core Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Skill Card 1: Video Production -->
+                <div class="bg-gray-800 p-6 rounded-xl card-shadow hover:bg-gray-700 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2" ry="2"></rect><polygon points="11 8 18 12 11 16 11 8"></polygon></svg>
+                    <h3 class="text-2xl font-semibold mb-3">Video Production</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-2">
+                        <li>Full-Cycle (Pre to Post)</li>
+                        <li>Editing: Premiere Pro, FCPX, After Effects</li>
+                        <li>Storyboarding & Creative Direction</li>
+                        <li>Color Grading & VFX Integration</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Card 2: Photography -->
+                <div class="bg-gray-800 p-6 rounded-xl card-shadow hover:bg-gray-700 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                    <h3 class="text-2xl font-semibold mb-3">Professional Photography</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-2">
+                        <li>Fashion, Product, & Event Shoots</li>
+                        <li>Studio & Natural Light Mastery</li>
+                        <li>Post-Editing (Lightroom/Photoshop)</li>
+                        <li>Creative Shoot Planning</li>
+                    </ul>
+                </div>
+
+                <!-- Skill Card 3: Graphic Design & Motion -->
+                <div class="bg-gray-800 p-6 rounded-xl card-shadow hover:bg-gray-700 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <h3 class="text-2xl font-semibold mb-3">Design & Branding</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-2">
+                        <li>Adobe Photoshop & Illustrator</li>
+                        <li>Branding & Visual Identity</li>
+                        <li>Motion Graphics & Animation</li>
+                        <li>Print & Digital Media Creatives</li>
+                    </ul>
+                </div>
                 
-                <div class="grid md:grid-cols-3 gap-8">
-                    
-                    <!-- Skill Card 1: Photography -->
-                    <div class="bg-white p-8 rounded-xl shadow-2xl border-t-4 border-secondary-gold hover:shadow-primary-dark/10 transition duration-500">
-                        <div class="text-4xl text-secondary-gold mb-4">📸</div>
-                        <h4 class="text-2xl font-bold mb-3">Photography & Cinematography</h4>
-                        <p class="text-gray-600">
-                            Specializing in **Fashion, Street, Product, Event, and Portrait** photography. My work blends artistic vision with technical precision to capture raw emotion and elegant movement.
-                        </p>
-                        <ul class="mt-4 text-sm text-gray-500 list-disc list-inside">
-                            <li>Fashion & Model Photography</li>
-                            <li>Urban & Street Snapshots</li>
-                            <li>Studio & Product Visuals</li>
-                        </ul>
-                    </div>
-
-                    <!-- Skill Card 2: Videography & Editing -->
-                    <div class="bg-white p-8 rounded-xl shadow-2xl border-t-4 border-secondary-gold hover:shadow-primary-dark/10 transition duration-500">
-                        <div class="text-4xl text-secondary-gold mb-4">🎥</div>
-                        <h4 class="text-2xl font-bold mb-3">Videography & Video Editing</h4>
-                        <p class="text-gray-600">
-                            From concept to final delivery—I handle scripting, storyboarding, clean cinematography, and dynamic editing for short films and high-impact corporate videos.
-                        </p>
-                        <ul class="mt-4 text-sm text-gray-500 list-disc list-inside">
-                            <li>Creative Short Films</li>
-                            <li>Corporate & Brand Videos</li>
-                            <li>Social Media Reels/Teasers</li>
-                        </ul>
-                    </div>
-
-                    <!-- Skill Card 3: Graphic Design -->
-                    <div class="bg-white p-8 rounded-xl shadow-2xl border-t-4 border-secondary-gold hover:shadow-primary-dark/10 transition duration-500">
-                        <div class="text-4xl text-secondary-gold mb-4">🎨</div>
-                        <h4 class="text-2xl font-bold mb-3">Graphic Design & Branding</h4>
-                        <p class="text-gray-600">
-                            Creating compelling brand identities, social media content, and marketing materials with a focus on color scheme planning, typography, and visual concept creation.
-                        </p>
-                        <ul class="mt-4 text-sm text-gray-500 list-disc list-inside">
-                            <li>Brand Identity Design</li>
-                            <li>Social Media Campaign Graphics</li>
-                            <li>Typography & Layout</li>
-                        </ul>
-                    </div>
-
+                <!-- Skill Card 4: Social Media Strategy -->
+                <div class="bg-gray-800 p-6 rounded-xl card-shadow hover:bg-gray-700 transition duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-accent mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    <h3 class="text-2xl font-semibold mb-3">Digital Strategy</h3>
+                    <ul class="list-disc list-inside text-sm text-gray-400 space-y-1 ml-2">
+                        <li>Social Media Content Creation</li>
+                        <li>Meta & Google Ads Management</li>
+                        <li>Analytics & Performance Tracking</li>
+                        <li>Lead Generation Strategy</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- Work Showcase Section -->
-        <section id="work" class="bg-primary-dark py-20 md:py-32">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h3 class="text-4xl font-extrabold text-center text-white mb-6">
-                    Selected Work & Projects
-                </h3>
-                <p class="text-center text-gray-400 mb-16 max-w-3xl mx-auto">
-                    A glimpse into the diverse visual stories I've crafted, covering fashion, street, and commercial content.
-                </p>
+        <!-- Portfolio Teaser Section -->
+        <section id="portfolio" class="mb-20 pt-16">
+            <h2 class="text-4xl font-bold mb-10 border-l-4 border-accent pl-4">Featured Work</h2>
+            <p class="text-lg text-gray-400 mb-8">A snapshot of projects across different industries—Real Estate, Fitness, Retail, and Branding.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Media Management Case Study (Linking to Behance for Design/SMM Focus) -->
+                <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="project-card bg-gray-800 rounded-xl overflow-hidden cursor-pointer shadow-xl">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center relative">
+                         <!-- Placeholder Image for a graphic design project -->
+                        <img src="https://placehold.co/600x400/1e293b/e5e7eb?text=BRANDING+CAMPAIGN" alt="Branding Campaign Placeholder" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-xs font-bold text-gray-200 bg-gray-900 px-3 py-1 rounded-full">DESIGN & SMM</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">FAST Group: Media Manager Success</h3>
+                        <p class="text-sm text-gray-400">Led end-to-end creative operations for 9+ companies, driving brand visibility and generating qualified leads through media content and paid ad campaigns.</p>
+                        <span class="mt-4 inline-block text-accent text-sm font-semibold hover:underline">View Case Study &rarr;</span>
+                    </div>
+                </a>
 
-                <!-- Responsive Image Grid (Using placeholders based on PDF examples) -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                    
-                    <div class="aspect-video relative rounded-lg overflow-hidden group shadow-xl">
-                        <img src="https://placehold.co/600x400/3b82f6/ffffff?text=FASHION+SHOT" alt="Fashion Photography Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Fashion Editorial</span>
-                        </div>
+                <!-- Project 2: Commercial Video Production (Linking to Google Drive for Video Reel) -->
+                <a href="https://drive.google.com/drive/folders/1-b87miYoCQYvOMnAVuNtWfSOq-d-lNR8" target="_blank" class="project-card bg-gray-800 rounded-xl overflow-hidden cursor-pointer shadow-xl">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center relative">
+                         <!-- Placeholder Image for a video shoot -->
+                        <img src="https://placehold.co/600x400/292524/f5f5f4?text=VIDEO+REEL" alt="Video Production Placeholder" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-xs font-bold text-gray-200 bg-gray-900 px-3 py-1 rounded-full">VIDEO & EDITING</span>
                     </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Commercial Video Portfolio (Drive)</h3>
+                        <p class="text-sm text-gray-400">Directed and edited high-impact commercial video content, including specialized work for brands, focusing on visual narrative and client needs.</p>
+                        <span class="mt-4 inline-block text-accent text-sm font-semibold hover:underline">Watch Video Reel &rarr;</span>
+                    </div>
+                </a>
+                
+                <!-- Project 3: Fashion & Portrait Photography (Linking to Behance for Photography Gallery) -->
+                <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="project-card bg-gray-800 rounded-xl overflow-hidden cursor-pointer shadow-xl">
+                    <div class="h-48 bg-gray-700 flex items-center justify-center relative">
+                         <!-- Placeholder Image for a fashion shoot -->
+                        <img src="https://placehold.co/600x400/273a5a/dbeafe?text=FASHION+PHOTOGRAPHY" alt="Fashion Photography Placeholder" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 text-xs font-bold text-gray-200 bg-gray-900 px-3 py-1 rounded-full">PHOTOGRAPHY</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Fashion & Street Photography</h3>
+                        <p class="text-sm text-gray-400">Showcasing an expert eye for capturing the elegance of the human form and authentic street moments with strong compositional balance.</p>
+                        <span class="mt-4 inline-block text-accent text-sm font-semibold hover:underline">View Photo Gallery &rarr;</span>
+                    </div>
+                </a>
 
-                    <div class="aspect-square relative rounded-lg overflow-hidden group shadow-xl">
-                        <img src="https://placehold.co/400x400/10b981/ffffff?text=STREET+SNAP" alt="Street Photography Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Street Photography</span>
-                        </div>
-                    </div>
-                    
-                    <div class="aspect-video relative rounded-lg overflow-hidden group shadow-xl">
-                        <img src="https://placehold.co/600x400/ef4444/ffffff?text=BRANDING+MOCKUP" alt="Branding Project Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Graphic Design</span>
-                        </div>
-                    </div>
-                    
-                    <div class="aspect-square relative rounded-lg overflow-hidden group shadow-xl">
-                        <img src="https://placehold.co/400x400/f59e0b/ffffff?text=REEL+PREVIEW" alt="Video Reel Preview" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Video Editing</span>
-                        </div>
-                    </div>
-
-                    <!-- Row 2 -->
-                    <div class="aspect-square relative rounded-lg overflow-hidden group shadow-xl hidden sm:block">
-                        <img src="https://placehold.co/400x400/9333ea/ffffff?text=PORTRAIT" alt="Portrait Photography Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Portraiture</span>
-                        </div>
-                    </div>
-                    <div class="aspect-video relative rounded-lg overflow-hidden group shadow-xl hidden sm:block">
-                        <img src="https://placehold.co/600x400/84cc16/ffffff?text=PRODUCT+VISUAL" alt="Product Photography Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Product Visuals</span>
-                        </div>
-                    </div>
-                    <div class="aspect-square relative rounded-lg overflow-hidden group shadow-xl hidden lg:block">
-                        <img src="https://placehold.co/400x400/06b6d4/ffffff?text=EVENT+CAPTURE" alt="Event Photography Example" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Event Coverage</span>
-                        </div>
-                    </div>
-                    <div class="aspect-video relative rounded-lg overflow-hidden group shadow-xl hidden lg:block">
-                        <img src="https://placehold.co/600x400/ec4899/ffffff?text=SOCIAL+ADS" alt="Social Media Ad Graphic" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-primary-dark/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-                            <span class="text-white text-lg font-bold">Social Graphics</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Link to main portfolio -->
-                <div class="text-center mt-12">
-                    <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="inline-flex items-center space-x-2 px-6 py-3 border border-secondary-gold text-secondary-gold text-lg font-semibold rounded-lg hover:bg-secondary-gold hover:text-primary-dark transition duration-300">
-                        <span>View Full Behance Portfolio &rarr;</span>
-                    </a>
-                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <!-- Main CTA linking to Behance portfolio -->
+                <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="inline-flex items-center justify-center px-8 py-3 border border-accent text-base font-medium rounded-full text-accent hover:bg-accent hover:text-white md:py-4 md:text-lg md:px-10 transition duration-300">
+                    See All Projects
+                </a>
             </div>
         </section>
 
-        <!-- Client/Brand Identity Section -->
-        <section class="py-20 md:py-24 bg-background-light">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h3 class="text-2xl font-bold text-center text-primary-dark mb-10">
-                    Brands & Identities Crafted By Me
-                </h3>
-                
-                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-6 items-center justify-center opacity-60">
-                    <!-- Using text placeholders for logos -->
-                    <div class="text-center font-extrabold text-xl text-primary-dark hover:opacity-100 transition duration-300">OXFORD</div>
-                    <div class="text-center font-extrabold text-xl text-green-700 hover:opacity-100 transition duration-300">RK ORGANIC</div>
-                    <div class="text-center font-extrabold text-xl text-yellow-500 hover:opacity-100 transition duration-300">LUSH LOOKS</div>
-                    <div class="text-center font-extrabold text-xl text-blue-700 hover:opacity-100 transition duration-300">FAST GLOBAL</div>
-                    <div class="text-center font-extrabold text-xl text-red-600 hover:opacity-100 transition duration-300">AAVENS</div>
-                    <div class="text-center font-extrabold text-xl text-purple-600 hover:opacity-100 transition duration-300">triobi</div>
+        <!-- Experience Snippet Section -->
+        <section id="experience" class="mb-20 pt-16">
+             <h2 class="text-4xl font-bold mb-10 border-l-4 border-accent pl-4">Professional Focus</h2>
+            <div class="bg-gray-800 p-8 rounded-xl card-shadow flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/3 flex flex-col justify-center">
+                    <h3 class="text-3xl font-bold text-white">Media Manager</h3>
+                    <p class="text-xl text-accent mt-1">FAST Group of Companies</p>
+                    <p class="text-sm text-gray-400 mt-2">Jan 2021 – Present | Dubai, UAE</p>
                 </div>
-                <div class="text-center mt-6">
-                    <p class="text-sm text-gray-500 italic">...and many more in Real Estate, Business Services, & Retail.</p>
+                <div class="md:w-2/3 border-t md:border-t-0 md:border-l border-gray-700 pt-4 md:pl-8 md:pt-0">
+                    <ul class="list-disc space-y-3 text-gray-300 ml-4">
+                        <li>**Full-Spectrum Creative Lead:** Managed creative strategy, branding, logo design, and promotional media across 9+ companies (Real Estate, Fitness, Trading).</li>
+                        <li>**Performance & Growth:** Directly contributed to **lead generation** and improved brand visibility by executing high-quality media content and successful **Meta & Google ad campaigns**.</li>
+                        <li>**End-to-End Production:** Functioned as a versatile single point of contact for concept-to-execution in photography, design, and video production.</li>
+                    </ul>
                 </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 md:py-32 bg-gray-50">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h3 class="text-4xl font-extrabold text-primary-dark mb-4">
-                    Let's Create Something Visual
-                </h3>
-                <p class="text-xl text-gray-600 mb-12">
-                    Ready to turn your idea into a compelling visual experience? Get in touch for collaboration or a quick consultation on your next project.
-                </p>
-
-                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-8">
-                    
-                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-                        <p class="text-sm font-semibold uppercase text-gray-500">Email</p>
-                        <a href="mailto:rahulkrishnan000@gmail.com" class="text-xl font-bold text-primary-dark hover:text-secondary-gold transition duration-300">
-                            rahulkrishnan000@gmail.com
-                        </a>
-                    </div>
-                    
-                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
-                        <p class="text-sm font-semibold uppercase text-gray-500">Phone</p>
-                        <a href="tel:+971522745798" class="text-xl font-bold text-primary-dark hover:text-secondary-gold transition duration-300">
-                            +971 52 274 5798
-                        </a>
-                    </div>
-                </div>
-                
-                <p class="mt-8 text-lg text-gray-700">Location: <span class="font-semibold">Dubai, UAE</span></p>
-
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-primary-dark py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center text-gray-400">
-            <p class="text-sm">© 2025 Rahul Krishnan. All Rights Reserved.</p>
-            <div class="flex space-x-6">
-                <!-- Social Links -->
-                <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="hover:text-secondary-gold transition duration-300">Behance</a>
-                <!-- Added GitHub Link placeholder here -->
-                <a href="YOUR_GITHUB_URL_HERE" target="_blank" class="hover:text-secondary-gold transition duration-300">GitHub</a>
+    <!-- Footer / Contact Section -->
+    <footer id="contact" class="bg-gray-900 py-16 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center text-white mb-10">Get In Touch</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+
+                <!-- Email -->
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <p class="text-gray-400">Email Address</p>
+                    <a href="mailto:rahulkrishnan000@gmail.com" class="text-lg font-medium text-white hover:text-accent transition duration-300">rahulkrishnan000@gmail.com</a>
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.08 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <p class="text-gray-400">Phone (UAE)</p>
+                    <a href="tel:+971522745798" class="text-lg font-medium text-white hover:text-accent transition duration-300">+971 52 274 5798</a>
+                </div>
+
+                <!-- Social/Portfolio Link (Behance) -->
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-accent mx-auto mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 3c0 0-1.01-.39-3.4-.8a5.07 5.07 0 0 0-5.74 4.16 5.07 5.07 0 0 0-5.74-4.16c-2.39.41-3.4.8-3.4.8A5.07 5.07 0 0 0 3.1 4.77a5.44 5.44 0 0 0 1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 14 18.13V22"></path></svg>
+                    <p class="text-gray-400">Online Portfolio</p>
+                    <a href="https://www.behance.net/rahulkrishnan1" target="_blank" class="text-lg font-medium text-white hover:text-accent transition duration-300">Behance / Instagram</a>
+                </div>
+
             </div>
+            
+            <p class="text-center text-sm text-gray-600 mt-12">&copy; 2025 Rahul Krishnan. Designed for job success.</p>
         </div>
     </footer>
 
